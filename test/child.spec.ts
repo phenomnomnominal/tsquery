@@ -41,5 +41,20 @@ describe('tsquery:', () => {
         })
       ).toEqual(true);
     });
+
+    it('should not match the root node as a child', () => {
+      const tree = ast('function f() { const a = 1; foo(); }');
+      expect(query(tree, '* > *').includes(tree)).toEqual(false);
+    });
+
+    it('should find direct children of a Block with a wildcard selector', () => {
+      const tree = ast('function f() { const a = 1; foo(); }');
+      expect(query(tree, 'Block > *').length).toEqual(5);
+    });
+
+    it('should not throw when using a negated child selector', () => {
+      const tree = ast('function f() { const a = 1; foo(); }');
+      expect(() => query(tree, 'Block > :not(Identifier)')).not.toThrow();
+    });
   });
 });
