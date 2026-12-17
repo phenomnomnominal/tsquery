@@ -8,6 +8,10 @@ export function child(
   selector: Child,
   ancestors: Array<Node>
 ): boolean {
+  if (ancestors.length === 0) {
+    return false;
+  }
+
   if (findMatches(node, selector.right, ancestors)) {
     return findMatches(ancestors[0], selector.left, ancestors.slice(1));
   }
